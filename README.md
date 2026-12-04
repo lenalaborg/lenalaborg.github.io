@@ -10,11 +10,12 @@ lena-docs 저장소의 Claude Code 명령 두 개로 반영한다. `/lena-docs-p
 
 1. lena-docs 에서 Claude Code 를 열고 `/lena-docs-prepare` 를 실행한다. 버전(`src/main/asciidoc/ko/_attributes.adoc` 의 `:lena-version:`)을 바꾸고, 붙여넣은 릴리즈노트 내용으로 `release-note/{version}/release_note_{version}.adoc` 를 만들어 커밋한다.
 2. lena-docs 를 push 한다.
-3. Jenkins `document-build` 를 빌드하고, 빌드 결과 폴더 전체(`build-info.properties` 포함)를 lena-docs 최상위의 `jenkins-artifacts/` 폴더에 내려받는다. (이전에 받은 파일은 지운다)
+3. Jenkins `document-build` 를 빌드하고, 파일 서버에서 빌드 결과 폴더를 zip 으로 받아 lena-docs 최상위의 `jenkins-artifacts/` 폴더에 그대로 넣는다. (`README.md` 외에 이전에 받은 파일은 지운다)
 4. `/lena-docs-publish` 를 실행한다. lena-docs 준비가 끝나지 않았으면(커밋·push 안 됨, 산출물이 최신 커밋 빌드가 아님, PDF 이미지 누락 등) 아무것도 반영하지 않고 멈춘다.
 5. lenalaborg.github.io 와 lena 를 push 한다.
 
-절차와 검사 항목은 lena-docs 의 `.claude/skills/lena-docs-prepare/SKILL.md`, `.claude/skills/lena-docs-publish/SKILL.md` 참고.
+처음 하는 사람은 lena-docs 의 `RELEASE_GUIDE.md` 를 순서대로 따라 한다. (사전 준비, 입력 형식, 확인할 것, 오류별 조치)
+명령이 하는 일과 검사 항목은 lena-docs 의 `.claude/skills/lena-docs-prepare/SKILL.md`, `.claude/skills/lena-docs-publish/SKILL.md` 참고.
 
 ### 수동 반영
 
@@ -35,7 +36,7 @@ weight 는 버전의 마지막 숫자다. (`1.3.4.8` → 8, `1.3.5_R1` → 1, `1
 |---|---|
 | Jenkins 산출물 `000.installation_vmhost.html` | `000.installation_vmhost.html` |
 | Jenkins 산출물 `manual_enterprise.html` | `manual_enterprise.html` |
-| Jenkins 산출물 `release_note_{version}.html` (lena-docs 에 릴리즈노트 adoc 이 있어야 생성됨) | `release_note.html` (이름 변경) |
+| Jenkins 산출물 `release_note.html` (lena-docs 에 릴리즈노트 adoc 이 있어야 생성됨) | `release_note.html` |
 
 #### 3. html 파일 내 이미지 경로 수정
 `../resources/static` → `/resources/{version}/static`
