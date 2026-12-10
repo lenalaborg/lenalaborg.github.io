@@ -7,6 +7,6 @@
 {{ end }}
 
 {{ if default true .Site.Params.GeekdocAnchorCopy }}
-<script defer src="{{ index .Site.Data.assets "js/clipboard.min.js" | relURL }}"></script>
-<script defer src="{{ index .Site.Data.assets "js/clipboard-loader.min.js" | relURL }}"></script>
+<script defer src="{{ index hugo.Data.assets "js/clipboard.min.js" | relURL }}"></script>
+<script defer src="{{ index hugo.Data.assets "js/clipboard-loader.min.js" | relURL }}"></script>
 {{ end }}

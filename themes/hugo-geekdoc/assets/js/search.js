@@ -16,8 +16,8 @@
   function init() {
     input.removeEventListener('focus', init); // init once
 
-    loadScript('{{ index .Site.Data.assets "js/groupBy.min.js" | relURL }}');
-    loadScript('{{ index .Site.Data.assets "js/flexsearch.min.js" | relURL }}', function() {
+    loadScript('{{ index hugo.Data.assets "js/groupBy.min.js" | relURL }}');
+    loadScript('{{ index hugo.Data.assets "js/flexsearch.min.js" | relURL }}', function() {
       const indexCfgDefaults = {
         tokenize: 'forward'
       }
